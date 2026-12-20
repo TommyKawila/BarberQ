@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { getStaffFromToken, type StaffAuth } from "@/lib/admin-auth";
-import { STAFF_LOGIN_SHORTCUTS } from "@/lib/admin/login-shortcuts";
+import { staffLoginShortcutToken } from "@/lib/admin/login-shortcuts";
 import { getStore } from "@/lib/data";
 
 export function staffLoginRedirect(req: Request, slug: string): Promise<NextResponse> {
-  const token = STAFF_LOGIN_SHORTCUTS[slug];
+  const token = staffLoginShortcutToken(slug);
   if (!token) {
     return Promise.resolve(NextResponse.redirect(new URL("/", req.url)));
   }

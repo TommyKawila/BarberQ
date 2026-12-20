@@ -1,5 +1,6 @@
 import { randomBytes } from "crypto";
 
+/** Memory/prototype only. Never seeded into Supabase as active login tokens. */
 export const STAFF_SEED = [
   {
     id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
